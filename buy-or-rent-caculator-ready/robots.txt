@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://d19940514.github.io/buy-or-rent-caculator/sitemap.xml
