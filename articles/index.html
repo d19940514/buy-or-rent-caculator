@@ -15,102 +15,104 @@
   <meta name="twitter:description" content="台灣首購族必看：青安 3.0 資格、寬限期壓力測試、租買資產實測與看房避雷專欄總覽。" />
 
   <!-- =========================================================
-       專欄網址設定區（部署至 GitHub Pages 後填入 https:// 網址）
-       每週收到新文章後，只要將對應文章的 status 改為 'published'
-       並填入 url 即可自動開啟閱讀連結！
+       專欄設定區：
+       1. cmsCsvUrl：已串接 Google Sheets「2026 新青安專欄後台 CMS」CSV 網址
+          之後只要在試算表新增 status = published 的列，網站就會自動上架！
+       2. articles：8 篇核心靜態 SEO 文章（供搜尋引擎直接收錄）
        ========================================================= -->
   <script>
     window.HUB_CONFIG = {
-      simulatorUrl: 'https://d19940514.github.io/buy-or-rent-caculator/', // 填入你的模擬器首頁 https:// 網址
-      articles: [
-        {
-          id: 'article-01',
-          num: '01',
-          category: '政策資格',
-          title: '2026 青安 3.0 資格與「3+3 階梯利率」完整懶人包：送件前必避開的 5 大退件雷區',
-          summary: '依據財政部國庫署最新貸款原則，一次看懂一般／新婚／育兒額度、縣市總價上限、200 萬所得門檻與 3+3 利率退場表。',
-          date: '2026-12-04',
-          readTime: '5 分鐘',
-          status: 'published',
-          url: 'https://d19940514.github.io/buy-or-rent-caculator/articles/article_01_qingan_3_guide.html'
-        },
-        {
-          id: 'article-02',
-          num: '02',
-          category: '壓力測試',
-          title: '新青安寬限期結束月付暴增 2 倍？3 組台灣真實薪資案例壓力測試',
-          summary: '拆解寬限期期滿與第 7 年補貼退場的雙重衝擊，教你用家庭月收 33% 安全線反推真正扛得住的購屋總價。',
-          date: '每週排程更新',
-          readTime: '6 分鐘',
-          status: 'upcoming',
-          url: ''
-        },
-        {
-          id: 'article-03',
-          num: '03',
-          category: '租買對決',
-          title: '雙薪 15 萬買新北 2,200 萬 vs. 租房投 ETF：40 年淨資產實測誰贏？',
-          summary: '以新北新婚雙薪實戰條件，完整比較頭期款與每月現金流差額投入大盤 ETF 後的 10 年、20 年與 40 年淨資產翻轉點。',
-          date: '每週排程更新',
-          readTime: '6 分鐘',
-          status: 'upcoming',
-          url: ''
-        },
-        {
-          id: 'article-04',
-          num: '04',
-          category: '租買對決',
-          title: '為什麼試算表上「租房存股」常贏，現實卻是買房的人存到錢？',
-          summary: '從行為財務學解析「銀行強迫儲蓄」與「生活消費漏損」，實測差額投入比例 100% 降到 50% 時的驚人勝負逆轉。',
-          date: '每週排程更新',
-          readTime: '5 分鐘',
-          status: 'upcoming',
-          url: ''
-        },
-        {
-          id: 'article-05',
-          num: '05',
-          category: '政策資格',
-          title: '台北 3,500 萬、新北新竹 2,500 萬上限怎麼算？青安 3.0 鑑價與合約價陷阱解析',
-          summary: '總價上限採鑑價與合約價取孰高！買在邊緣價位前必做的銀行初估流程與超額貸款分層利率攻略。',
-          date: '每週排程更新',
-          readTime: '5 分鐘',
-          status: 'upcoming',
-          url: ''
-        },
-        {
-          id: 'article-06',
-          num: '06',
-          category: '政策資格',
-          title: '新婚 1,200 萬、育兒 1,500 萬額度怎麼拿？夫妻產權登記與 200 萬所得門檻攻略',
-          summary: '借款人須為所有權人、200 萬門檻只看本人、懷孕只認國健署孕婦健康手冊——婚育家庭申貸細節一次搞懂。',
-          date: '每週排程更新',
-          readTime: '6 分鐘',
-          status: 'upcoming',
-          url: ''
-        },
-        {
-          id: 'article-07',
-          num: '07',
-          category: '租買對決',
-          title: '2026 台灣房市盤整期，預估年房價漲幅該估幾 %？內政部 10 年指數實證分析',
-          summary: '對照內政部住宅價格指數 2016–2025 年累計漲幅與 2026 盤整現況，建立扣除屋齡折舊後的合理漲幅估算基準。',
-          date: '每週排程更新',
-          readTime: '5 分鐘',
-          status: 'upcoming',
-          url: ''
-        },
-        {
-          id: 'article-08',
-          num: '08',
-          category: '看房避雷',
-          title: '首購族看房 42 項避雷重點與銀行房貸談判話術：簽約前必看自保指南',
-          summary: '從漏水壁癌、配電箱安培數、2026 成屋現況確認書到貸款解約但書，附 4 大情境銀行談判實戰話術。',
-          date: '每週排程更新',
-          readTime: '7 分鐘',
-          status: 'upcoming',
-          url: ''
-        }
+      "simulatorUrl": "https://d19940514.github.io/buy-or-rent-caculator/",
+      "cmsCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQZIOmNwJSmhdUGl-Rpw_uO3QY5OFrDviRNafTrL6gUFEfU_0fuMbWsifkh8KuZslmulQtyT8B9_h--/pub?gid=0&single=true&output=csv",
+      "articles": [
+            {
+                  "id": "article-01",
+                  "num": "01",
+                  "category": "政策資格",
+                  "title": "2026 青安 3.0 資格與「3+3 階梯利率」完整懶人包：送件前必避開的 5 大退件雷區",
+                  "summary": "依據財政部國庫署最新貸款原則，一次看懂一般／新婚／育兒額度、縣市總價上限、200 萬所得門檻與 3+3 利率退場表。",
+                  "date": "2026-12-04",
+                  "readTime": "5 分鐘",
+                  "status": "published",
+                  "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_01_qingan_3_guide.html"
+            },
+            {
+                  "id": "article-02",
+                  "num": "02",
+                  "category": "壓力測試",
+                  "title": "新青安寬限期結束月付暴增 2 倍？3 組台灣真實薪資案例壓力測試",
+                  "summary": "拆解 2026 新青安 3.0 寬限期期滿與第 7 年補貼退場的雙重月付衝擊，實測台北、新北、高雄三組首購薪資案例，教你用家庭月收 33% 安全線反推安全購屋總價。",
+                  "date": "2026-12-04",
+                  "readTime": "6 分鐘",
+                  "status": "published",
+                  "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_02_grace_period_cliff.html"
+            },
+            {
+                  "id": "article-03",
+                  "num": "03",
+                  "category": "租買對決",
+                  "title": "雙薪 15 萬買新北 2,200 萬 vs. 租房投 ETF：40 年淨資產實測誰贏？",
+                  "summary": "以新北新婚雙薪月收 15 萬、總價 2,200 萬與月租 32,000 元為例，用等額現金流機會成本法完整實測 40 年買房與租房投資大盤 ETF 的淨資產差距。",
+                  "date": "2026-12-04",
+                  "readTime": "6 分鐘",
+                  "status": "published",
+                  "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_03_newtaipei_2200w_vs_etf.html"
+            },
+            {
+                  "id": "article-04",
+                  "num": "04",
+                  "category": "租買對決",
+                  "title": "為什麼試算表上「租房存股」常贏，現實卻是買房的人存到錢？",
+                  "summary": "從行為財務學拆解買房強迫儲蓄與租房生活膨脹的真相，實測「省下差額實際投入比例」從 100% 降到 50% 時如何改變長期資產勝負。",
+                  "date": "2026-12-04",
+                  "readTime": "5 分鐘",
+                  "status": "published",
+                  "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_04_forced_savings_vs_etf.html"
+            },
+            {
+                  "id": "article-05",
+                  "num": "05",
+                  "category": "政策資格",
+                  "title": "台北 3,500 萬、新北新竹 2,500 萬上限怎麼算？青安 3.0 鑑價與合約價陷阱解析",
+                  "summary": "詳解 2026 青安 3.0 縣市房屋總價上限規定：銀行鑑價與買賣合約總價取孰高認定原則、下斡旋前初步鑑價流程，以及超額貸款分層利率計算方式。",
+                  "date": "2026-12-04",
+                  "readTime": "5 分鐘",
+                  "status": "published",
+                  "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_05_city_price_cap_trap.html"
+            },
+            {
+                  "id": "article-06",
+                  "num": "06",
+                  "category": "政策資格",
+                  "title": "新婚 1,200 萬、育兒 1,500 萬額度怎麼拿？夫妻產權登記與 200 萬所得門檻攻略",
+                  "summary": "2026 青安 3.0 婚育加碼額度完整申請攻略：結婚 2 年內認定、懷孕必備國健署孕婦健康手冊、夫妻產權掛誰名下才能合法過 200 萬所得門檻一次解析。",
+                  "date": "2026-12-04",
+                  "readTime": "6 分鐘",
+                  "status": "published",
+                  "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_06_marriage_parenting_quota.html"
+            },
+            {
+                  "id": "article-07",
+                  "num": "07",
+                  "category": "租買對決",
+                  "title": "2026 台灣房市盤整期，預估年房價漲幅該估幾 %？內政部 10 年指數實證分析",
+                  "summary": "買房 vs. 租房試算中最關鍵也最難填的「預估年房價漲幅」該怎麼抓？本文整理內政部住宅價格指數 2016–2026 實證數據，提供保守、穩健與蛋黃區三段參考基準。",
+                  "date": "2026-12-04",
+                  "readTime": "5 分鐘",
+                  "status": "published",
+                  "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_07_housing_growth_benchmark.html"
+            },
+            {
+                  "id": "article-08",
+                  "num": "08",
+                  "category": "看房避雷",
+                  "title": "首購族看房 42 項避雷重點與銀行房貸談判話術：簽約前必看自保指南",
+                  "summary": "整理台灣首購族看屋必查的漏水壁癌、配電箱安培數、2026 成屋現況確認書與貸款解約但書，並附 4 大銀行房貸談判與簽約自保實戰話術。",
+                  "date": "2026-12-04",
+                  "readTime": "7 分鐘",
+                  "status": "published",
+                  "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_08_house_viewing_negotiation.html"
+            }
       ]
     };
   </script>
@@ -128,7 +130,50 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "2026 青安 3.0 資格與「3+3 階梯利率」完整懶人包：送件前必避開的 5 大退件雷區"
+          "name": "2026 青安 3.0 資格與「3+3 階梯利率」完整懶人包：送件前必避開的 5 大退件雷區",
+          "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_01_qingan_3_guide.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "新青安寬限期結束月付暴增 2 倍？3 組台灣真實薪資案例壓力測試",
+          "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_02_grace_period_cliff.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "雙薪 15 萬買新北 2,200 萬 vs. 租房投 ETF：40 年淨資產實測誰贏？",
+          "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_03_newtaipei_2200w_vs_etf.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "為什麼試算表上「租房存股」常贏，現實卻是買房的人存到錢？",
+          "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_04_forced_savings_vs_etf.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "台北 3,500 萬、新北新竹 2,500 萬上限怎麼算？青安 3.0 鑑價與合約價陷阱解析",
+          "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_05_city_price_cap_trap.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "新婚 1,200 萬、育兒 1,500 萬額度怎麼拿？夫妻產權登記與 200 萬所得門檻攻略",
+          "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_06_marriage_parenting_quota.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "2026 台灣房市盤整期，預估年房價漲幅該估幾 %？內政部 10 年指數實證分析",
+          "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_07_housing_growth_benchmark.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "首購族看房 42 項避雷重點與銀行房貸談判話術：簽約前必看自保指南",
+          "url": "https://d19940514.github.io/buy-or-rent-caculator/articles/article_08_house_viewing_negotiation.html"
         }
       ]
     }
@@ -212,6 +257,47 @@
     </footer>
   </main>
 
+  <!-- CMS Article Reader Modal (Safe textContent Rendering) -->
+  <div id="cms-reader-modal" class="fixed inset-0 bg-slate-950/70 hidden items-center justify-center p-3 sm:p-6 z-50" role="dialog" aria-modal="true" aria-labelledby="cms-reader-title">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 sm:px-7 py-4 bg-slate-900 text-white flex items-start justify-between gap-4 shrink-0">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="cms-reader-category" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold"></span>
+            <span id="cms-reader-meta" class="text-slate-300"></span>
+          </div>
+          <h3 id="cms-reader-title" class="text-lg sm:text-xl font-black leading-snug"></h3>
+        </div>
+        <button id="cms-reader-close" type="button" aria-label="關閉文章" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="px-5 sm:px-7 py-6 overflow-y-auto space-y-5 flex-1">
+        <div id="cms-reader-summary-box" class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 leading-relaxed"></div>
+        <div id="cms-reader-content" class="space-y-4 text-sm sm:text-[15px] text-slate-800 leading-7 sm:leading-8"></div>
+        <div id="cms-reader-source-wrap" class="hidden pt-4 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+          <span>官方參考來源：</span>
+          <a id="cms-reader-source-link" href="#" target="_blank" rel="noopener noreferrer" class="text-slate-700 underline hover:text-slate-950 break-all"></a>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-7 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <button id="cms-reader-copy" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
+          複製文章連結
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" class="cta-open-sim px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+            前往模擬器試算 →
+          </button>
+          <button id="cms-reader-done" type="button" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- In-page Info Modal -->
   <div id="hub-modal" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-3">
@@ -221,7 +307,7 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="hub-modal-body" class="text-sm text-slate-600 leading-relaxed space-y-2"></div>
+      <p id="hub-modal-body" class="text-sm text-slate-600 leading-relaxed"></p>
       <div class="pt-2 flex justify-end">
         <button id="hub-modal-ok" type="button" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">我知道了</button>
       </div>
@@ -233,6 +319,8 @@
       'use strict';
 
       let activeCategory = '全部';
+      let cmsArticles = [];
+      let activeReaderId = null;
 
       function getSafeHttpsUrl(rawUrl) {
         if (typeof rawUrl !== 'string') return null;
@@ -246,34 +334,292 @@
         }
       }
 
-      function openModal(title, html) {
+      // RFC-4180 compliant CSV parser supporting quoted commas, escaped quotes, and multiline cells
+      function parseCsvRows(csvText) {
+        const cleanText = String(csvText || '').replace(/^\uFEFF/, '');
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < cleanText.length; i++) {
+          const ch = cleanText[i];
+          const next = cleanText[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field);
+              field = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+
+        return rows;
+      }
+
+      function parseCmsArticles(csvText) {
+        const rows = parseCsvRows(csvText);
+        if (rows.length < 2) return [];
+
+        const headers = rows[0].map((h) => h.trim().toLowerCase());
+        const idx = {
+          status: headers.indexOf('status'),
+          category: headers.indexOf('category'),
+          title: headers.indexOf('title'),
+          summary: headers.indexOf('summary'),
+          date: headers.indexOf('date'),
+          readTime: headers.indexOf('read_time'),
+          content: headers.indexOf('content'),
+          sourceUrl: headers.indexOf('source_url')
+        };
+
+        if (idx.status === -1 || idx.title === -1) return [];
+
+        const staticCount = ((window.HUB_CONFIG && window.HUB_CONFIG.articles) || []).length;
+        const parsed = [];
+
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          const status = (cols[idx.status] || '').trim().toLowerCase();
+          const title = (cols[idx.title] || '').trim();
+          if (status !== 'published' || !title) continue;
+
+          const rowOrder = r;
+          const displayNum = String(staticCount + rowOrder).padStart(2, '0');
+          parsed.push({
+            id: 'cms-' + rowOrder,
+            num: displayNum,
+            category: ((idx.category !== -1 ? cols[idx.category] : '') || '最新專欄').trim(),
+            title: title,
+            summary: ((idx.summary !== -1 ? cols[idx.summary] : '') || '').trim(),
+            date: ((idx.date !== -1 ? cols[idx.date] : '') || '').trim(),
+            readTime: ((idx.readTime !== -1 ? cols[idx.readTime] : '') || '3 分鐘').trim(),
+            content: ((idx.content !== -1 ? cols[idx.content] : '') || '').trim(),
+            sourceUrl: ((idx.sourceUrl !== -1 ? cols[idx.sourceUrl] : '') || '').trim(),
+            status: 'published',
+            isCms: true
+          });
+        }
+
+        // Show newest CMS rows first at the top of the list
+        return parsed.reverse();
+      }
+
+      function getAllPublishedArticles() {
+        const staticList = ((window.HUB_CONFIG && window.HUB_CONFIG.articles) || [])
+          .filter((a) => a.status === 'published');
+        return [...cmsArticles, ...staticList];
+      }
+
+      function openInfoModal(title, text) {
         document.getElementById('hub-modal-title').textContent = title;
-        document.getElementById('hub-modal-body').innerHTML = html;
+        document.getElementById('hub-modal-body').textContent = text;
         const m = document.getElementById('hub-modal');
         m.classList.remove('hidden');
         m.classList.add('flex');
       }
 
-      function closeModal() {
+      function closeInfoModal() {
         const m = document.getElementById('hub-modal');
         m.classList.add('hidden');
         m.classList.remove('flex');
       }
 
+      function openCmsReader(article) {
+        if (!article) return;
+        activeReaderId = article.id;
+
+        document.getElementById('cms-reader-category').textContent = article.category || '專欄快訊';
+        document.getElementById('cms-reader-meta').textContent =
+          [article.date, article.readTime ? '閱讀 ' + article.readTime : ''].filter(Boolean).join('・');
+        document.getElementById('cms-reader-title').textContent = article.title;
+
+        const summaryBox = document.getElementById('cms-reader-summary-box');
+        if (article.summary) {
+          summaryBox.textContent = article.summary;
+          summaryBox.classList.remove('hidden');
+        } else {
+          summaryBox.textContent = '';
+          summaryBox.classList.add('hidden');
+        }
+
+        const contentEl = document.getElementById('cms-reader-content');
+        contentEl.textContent = '';
+        const paragraphs = (article.content || '')
+          .split(/\r?\n\s*\r?\n/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+
+        if (paragraphs.length === 0) {
+          const p = document.createElement('p');
+          p.textContent = article.summary || '本文內容更新中。';
+          contentEl.appendChild(p);
+        } else {
+          paragraphs.forEach((para) => {
+            const p = document.createElement('p');
+            p.className = 'whitespace-pre-line';
+            p.textContent = para;
+            contentEl.appendChild(p);
+          });
+        }
+
+        const sourceWrap = document.getElementById('cms-reader-source-wrap');
+        const sourceLink = document.getElementById('cms-reader-source-link');
+        const safeSource = getSafeHttpsUrl(article.sourceUrl);
+        if (safeSource) {
+          sourceLink.href = safeSource;
+          sourceLink.textContent = safeSource;
+          sourceWrap.classList.remove('hidden');
+        } else {
+          sourceLink.href = '#';
+          sourceLink.textContent = '';
+          sourceWrap.classList.add('hidden');
+        }
+
+        const copyBtn = document.getElementById('cms-reader-copy');
+        copyBtn.textContent = '複製文章連結';
+
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + article.id);
+        }
+
+        const modal = document.getElementById('cms-reader-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeCmsReader() {
+        activeReaderId = null;
+        const modal = document.getElementById('cms-reader-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        if (window.location.hash && window.location.hash.startsWith('#cms-')) {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        }
+      }
+
       function renderCategoryTabs(publishedList) {
         const cats = ['全部', ...Array.from(new Set(publishedList.map((a) => a.category)))];
+        if (!cats.includes(activeCategory)) activeCategory = '全部';
+
         const tabsEl = document.getElementById('category-tabs');
-        tabsEl.innerHTML = cats.map((cat) => {
+        tabsEl.textContent = '';
+
+        cats.forEach((cat) => {
           const active = cat === activeCategory;
-          const label = cat === '全部' ? `全部（${publishedList.length}）` : cat;
-          return `<button type="button" data-cat="${cat}" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-slate-900 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'}">${label}</button>`;
-        }).join('');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.cat = cat;
+          btn.className = 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition ' +
+            (active
+              ? 'bg-slate-900 text-white'
+              : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100');
+          btn.textContent = cat === '全部' ? `全部（${publishedList.length}）` : cat;
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function buildArticleCard(a) {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-slate-300 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-4 transition hover:border-slate-500';
+
+        const topWrap = document.createElement('div');
+        topWrap.className = 'space-y-2.5';
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'flex items-center justify-between gap-2';
+
+        const leftBadges = document.createElement('div');
+        leftBadges.className = 'flex items-center gap-2';
+
+        const numEl = document.createElement('span');
+        numEl.className = 'text-xs font-black text-slate-400';
+        numEl.textContent = '#' + a.num;
+
+        const catEl = document.createElement('span');
+        catEl.className = 'px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-bold';
+        catEl.textContent = a.category;
+
+        leftBadges.appendChild(numEl);
+        leftBadges.appendChild(catEl);
+
+        const statusBadge = document.createElement('span');
+        statusBadge.className = a.isCms
+          ? 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold'
+          : 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold';
+        statusBadge.textContent = a.isCms ? '即時更新' : '深度攻略';
+
+        metaRow.appendChild(leftBadges);
+        metaRow.appendChild(statusBadge);
+
+        const titleEl = document.createElement('h2');
+        titleEl.className = 'text-base sm:text-lg font-extrabold text-slate-900 leading-snug';
+        titleEl.textContent = a.title;
+
+        const summaryEl = document.createElement('p');
+        summaryEl.className = 'text-xs sm:text-sm text-slate-600 leading-relaxed';
+        summaryEl.textContent = a.summary;
+
+        topWrap.appendChild(metaRow);
+        topWrap.appendChild(titleEl);
+        topWrap.appendChild(summaryEl);
+
+        const footerRow = document.createElement('div');
+        footerRow.className = 'pt-3 border-t border-slate-100 flex items-center justify-between gap-2';
+
+        const dateEl = document.createElement('span');
+        dateEl.className = 'text-xs text-slate-400';
+        dateEl.textContent = [a.date, a.readTime ? '閱讀 ' + a.readTime : ''].filter(Boolean).join('・');
+
+        const readBtn = document.createElement('button');
+        readBtn.type = 'button';
+        readBtn.dataset.articleId = a.id;
+        readBtn.className = 'read-article-btn inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition';
+        readBtn.textContent = '閱讀全文 →';
+
+        footerRow.appendChild(dateEl);
+        footerRow.appendChild(readBtn);
+
+        card.appendChild(topWrap);
+        card.appendChild(footerRow);
+        return card;
       }
 
       function renderArticles() {
-        const allList = (window.HUB_CONFIG && window.HUB_CONFIG.articles) || [];
-        // Strictly render ONLY published articles
-        const publishedList = allList.filter((a) => a.status === 'published');
+        const publishedList = getAllPublishedArticles();
         renderCategoryTabs(publishedList);
 
         const filtered = activeCategory === '全部'
@@ -288,24 +634,35 @@
           ? 'grid grid-cols-1 gap-4'
           : 'grid grid-cols-1 md:grid-cols-2 gap-4';
 
-        grid.innerHTML = filtered.map((a) => `
-            <article class="bg-white rounded-2xl border border-slate-300 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-4 transition hover:border-slate-500">
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-slate-400">#${a.num}</span>
-                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-bold">${a.category}</span>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">最新發布</span>
-                </div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${a.title}</h2>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${a.summary}</p>
-              </div>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                <span class="text-xs text-slate-400">${a.date}・閱讀 ${a.readTime}</span>
-                <button type="button" data-article-id="${a.id}" class="read-article-btn inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">閱讀全文 →</button>
-              </div>
-            </article>`).join('');
+        grid.textContent = '';
+        filtered.forEach((article) => {
+          grid.appendChild(buildArticleCard(article));
+        });
+      }
+
+      function openHashArticleIfMatched() {
+        const hash = (window.location.hash || '').replace(/^#/, '');
+        if (!hash.startsWith('cms-')) return;
+        const found = cmsArticles.find((a) => a.id === hash);
+        if (found) openCmsReader(found);
+      }
+
+      async function loadCmsArticles() {
+        const safeCsvUrl = getSafeHttpsUrl((window.HUB_CONFIG || {}).cmsCsvUrl);
+        if (!safeCsvUrl) return;
+        try {
+          const res = await fetch(safeCsvUrl, { cache: 'no-store' });
+          if (!res.ok) return;
+          const csvText = await res.text();
+          const loaded = parseCmsArticles(csvText);
+          if (loaded.length > 0) {
+            cmsArticles = loaded;
+            renderArticles();
+            openHashArticleIfMatched();
+          }
+        } catch (err) {
+          // Fail silently and keep static SEO articles intact
+        }
       }
 
       document.addEventListener('DOMContentLoaded', () => {
@@ -319,16 +676,21 @@
         document.getElementById('articles-grid').addEventListener('click', (e) => {
           const btn = e.target.closest('.read-article-btn');
           if (!btn) return;
-          const list = (window.HUB_CONFIG && window.HUB_CONFIG.articles) || [];
-          const item = list.find((x) => x.id === btn.dataset.articleId);
+          const item = getAllPublishedArticles().find((x) => x.id === btn.dataset.articleId);
           if (!item) return;
+
+          if (item.isCms) {
+            openCmsReader(item);
+            return;
+          }
+
           const safeUrl = getSafeHttpsUrl(item.url);
           if (safeUrl) {
             window.open(safeUrl, '_blank', 'noopener,noreferrer');
           } else {
-            openModal(
+            openInfoModal(
               '設定文章公開網址',
-              `<p>這篇文章（<strong>${item.title}</strong>）已準備就緒！部署到 GitHub Pages 後，只要在檔案最上方的 <code>HUB_CONFIG.articles</code> 中填入該篇文章的 <strong>https://</strong> 公開網址，點擊這裡就會直接開啟全文。</p>`
+              `這篇文章（${item.title}）已準備就緒！部署到 GitHub Pages 後，只要在 HUB_CONFIG.articles 中填入該篇文章的 https:// 公開網址，點擊這裡就會直接開啟全文。`
             );
           }
         });
@@ -339,21 +701,51 @@
             if (safeUrl) {
               window.open(safeUrl, '_blank', 'noopener,noreferrer');
             } else {
-              openModal(
+              openInfoModal(
                 '設定模擬器首頁網址',
-                '<p>部署到 GitHub Pages 後，在檔案最上方的 <code>HUB_CONFIG.simulatorUrl</code> 填入你的模擬器 <strong>https://</strong> 網址，點擊這顆按鈕就能一鍵導回首頁工具。</p>'
+                '部署到 GitHub Pages 後，在檔案最上方的 HUB_CONFIG.simulatorUrl 填入你的模擬器 https:// 網址，點擊這顆按鈕就能一鍵導回首頁工具。'
               );
             }
           });
         });
 
-        document.getElementById('hub-modal-close').addEventListener('click', closeModal);
-        document.getElementById('hub-modal-ok').addEventListener('click', closeModal);
+        document.getElementById('cms-reader-close').addEventListener('click', closeCmsReader);
+        document.getElementById('cms-reader-done').addEventListener('click', closeCmsReader);
+        document.getElementById('cms-reader-modal').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeCmsReader();
+        });
+
+        document.getElementById('cms-reader-copy').addEventListener('click', async () => {
+          if (!activeReaderId) return;
+          const shareUrl = window.location.origin + window.location.pathname + '#' + activeReaderId;
+          const btn = document.getElementById('cms-reader-copy');
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(shareUrl);
+              btn.textContent = '已複製連結 ✓';
+            } else {
+              btn.textContent = '請從網址列複製';
+            }
+          } catch (e) {
+            btn.textContent = '請從網址列複製';
+          }
+        });
+
+        document.getElementById('hub-modal-close').addEventListener('click', closeInfoModal);
+        document.getElementById('hub-modal-ok').addEventListener('click', closeInfoModal);
         document.getElementById('hub-modal').addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) closeModal();
+          if (e.target === e.currentTarget) closeInfoModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeCmsReader();
+            closeInfoModal();
+          }
         });
 
         renderArticles();
+        loadCmsArticles();
       });
     })();
   </script>

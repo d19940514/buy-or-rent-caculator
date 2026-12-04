@@ -3,11 +3,18 @@
 > 免費純前端台灣購屋財務決策工具與實證專欄，依據財政部國庫署 2026 年 8 月實施之青安 3.0 貸款原則與內政部住宅價格指數建置，100% 瀏覽器本地運算、免登入不傳伺服器。
 
 ## 免費線上模擬器
-- [2026 新青安 3.0 租房／買房全期模擬器](https://d19940514.github.io/buy-or-rent-caculator/): 支援青安 3.0 資格快篩（未滿 50 歲、年齡＋年限 ≤ 80、本人年所得 ≤ 200 萬、縣市總價上限）、3+3 階梯利率退場（1.775% 至 2.275%）、寬限期月付壓力測試、省下差額實際投入比例，以及租屋升級上限、安全購屋總價與房價翻轉臨界點反推。
+- [2026 新青安 3.0 租房／買房全期模擬器](https://d19940514.github.io/buy-or-rent-caculator/): 支援青安 3.0 資格快篩、3+3 階梯利率退場、寬限期月付壓力測試、省下差額實際投入比例，以及租屋升級上限、安全購屋總價與房價翻轉臨界點反推。
 
-## 深度攻略專欄
-- [2026 新青安 3.0 與買房租房深度攻略專欄總覽](https://d19940514.github.io/buy-or-rent-caculator/articles/): 台灣首購族青安 3.0 與租買實證攻略文章列表。
-- [2026 青安 3.0 資格與「3+3 階梯利率」完整懶人包：送件前必避開的 5 大退件雷區](https://d19940514.github.io/buy-or-rent-caculator/articles/article_01_qingan_3_guide.html): 整理一般 1,000 萬／新婚 1,200 萬／育兒 1,500 萬額度、3+3 階梯利率時間軸、八大公股銀行申請文件與 5 大常見退件原因。
+## 深度攻略專欄（全 8 篇）
+- [專欄總覽頁](https://d19940514.github.io/buy-or-rent-caculator/articles/): 依政策資格、壓力測試、租買對決與看房避雷分類整理。
+- [2026 青安 3.0 資格與「3+3 階梯利率」完整懶人包：送件前必避開的 5 大退件雷區](https://d19940514.github.io/buy-or-rent-caculator/articles/article_01_qingan_3_guide.html): 依據財政部國庫署最新貸款原則，一次看懂一般／新婚／育兒額度、縣市總價上限、200 萬所得門檻與 3+3 利率退場表。
+- [新青安寬限期結束月付暴增 2 倍？3 組台灣真實薪資案例壓力測試](https://d19940514.github.io/buy-or-rent-caculator/articles/article_02_grace_period_cliff.html): 拆解 2026 新青安 3.0 寬限期期滿與第 7 年補貼退場的雙重月付衝擊，實測台北、新北、高雄三組首購薪資案例，教你用家庭月收 33% 安全線反推安全購屋總價。
+- [雙薪 15 萬買新北 2,200 萬 vs. 租房投 ETF：40 年淨資產實測誰贏？](https://d19940514.github.io/buy-or-rent-caculator/articles/article_03_newtaipei_2200w_vs_etf.html): 以新北新婚雙薪月收 15 萬、總價 2,200 萬與月租 32,000 元為例，用等額現金流機會成本法完整實測 40 年買房與租房投資大盤 ETF 的淨資產差距。
+- [為什麼試算表上「租房存股」常贏，現實卻是買房的人存到錢？](https://d19940514.github.io/buy-or-rent-caculator/articles/article_04_forced_savings_vs_etf.html): 從行為財務學拆解買房強迫儲蓄與租房生活膨脹的真相，實測「省下差額實際投入比例」從 100% 降到 50% 時如何改變長期資產勝負。
+- [台北 3,500 萬、新北新竹 2,500 萬上限怎麼算？青安 3.0 鑑價與合約價陷阱解析](https://d19940514.github.io/buy-or-rent-caculator/articles/article_05_city_price_cap_trap.html): 詳解 2026 青安 3.0 縣市房屋總價上限規定：銀行鑑價與買賣合約總價取孰高認定原則、下斡旋前初步鑑價流程，以及超額貸款分層利率計算方式。
+- [新婚 1,200 萬、育兒 1,500 萬額度怎麼拿？夫妻產權登記與 200 萬所得門檻攻略](https://d19940514.github.io/buy-or-rent-caculator/articles/article_06_marriage_parenting_quota.html): 2026 青安 3.0 婚育加碼額度完整申請攻略：結婚 2 年內認定、懷孕必備國健署孕婦健康手冊、夫妻產權掛誰名下才能合法過 200 萬所得門檻一次解析。
+- [2026 台灣房市盤整期，預估年房價漲幅該估幾 %？內政部 10 年指數實證分析](https://d19940514.github.io/buy-or-rent-caculator/articles/article_07_housing_growth_benchmark.html): 買房 vs. 租房試算中最關鍵也最難填的「預估年房價漲幅」該怎麼抓？本文整理內政部住宅價格指數 2016–2026 實證數據，提供保守、穩健與蛋黃區三段參考基準。
+- [首購族看房 42 項避雷重點與銀行房貸談判話術：簽約前必看自保指南](https://d19940514.github.io/buy-or-rent-caculator/articles/article_08_house_viewing_negotiation.html): 整理台灣首購族看屋必查的漏水壁癌、配電箱安培數、2026 成屋現況確認書與貸款解約但書，並附 4 大銀行房貸談判與簽約自保實戰話術。
 
 ## 官方參考來源
 - 財政部國庫署青安 3.0 貸款原則: https://www.nta.gov.tw/singlehtml/108

@@ -18,4 +18,46 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://d19940514.github.io/buy-or-rent-caculator/articles/article_02_grace_period_cliff.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://d19940514.github.io/buy-or-rent-caculator/articles/article_03_newtaipei_2200w_vs_etf.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://d19940514.github.io/buy-or-rent-caculator/articles/article_04_forced_savings_vs_etf.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://d19940514.github.io/buy-or-rent-caculator/articles/article_05_city_price_cap_trap.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://d19940514.github.io/buy-or-rent-caculator/articles/article_06_marriage_parenting_quota.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://d19940514.github.io/buy-or-rent-caculator/articles/article_07_housing_growth_benchmark.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://d19940514.github.io/buy-or-rent-caculator/articles/article_08_house_viewing_negotiation.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
