@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:title" content="2026 新青安 3.0 與買房租房深度攻略專欄" />
-  <meta property="og:description" content="8 篇台灣首購實證長文：從青安 3.0 退件雷區、寬限期月付斷崖到 40 年買房存股對決，一次看懂。" />
+  <meta property="og:description" content="台灣首購實證專欄：整理 2026 青安 3.0 資格、3+3 階梯利率與買房租房決策攻略。" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="2026 新青安 3.0 與買房租房深度攻略專欄" />
   <meta name="twitter:description" content="台灣首購族必看：青安 3.0 資格、寬限期壓力測試、租買資產實測與看房避雷專欄總覽。" />
@@ -129,41 +129,6 @@
           "@type": "ListItem",
           "position": 1,
           "name": "2026 青安 3.0 資格與「3+3 階梯利率」完整懶人包：送件前必避開的 5 大退件雷區"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "新青安寬限期結束月付暴增 2 倍？3 組台灣真實薪資案例壓力測試"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "雙薪 15 萬買新北 2,200 萬 vs. 租房投 ETF：40 年淨資產實測誰贏？"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "為什麼試算表上「租房存股」常贏，現實卻是買房的人存到錢？"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "台北 3,500 萬、新北新竹 2,500 萬上限怎麼算？青安 3.0 鑑價與合約價陷阱解析"
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "name": "新婚 1,200 萬、育兒 1,500 萬額度怎麼拿？夫妻產權登記與 200 萬所得門檻攻略"
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "name": "2026 台灣房市盤整期，預估年房價漲幅該估幾 %？內政部 10 年指數實證分析"
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "name": "首購族看房 42 項避雷重點與銀行房貸談判話術：簽約前必看自保指南"
         }
       ]
     }
@@ -220,14 +185,8 @@
 
     <!-- Category Filter Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <div id="category-tabs" class="flex flex-wrap gap-2">
-        <button type="button" data-cat="全部" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition">全部（8）</button>
-        <button type="button" data-cat="政策資格" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">政策資格</button>
-        <button type="button" data-cat="壓力測試" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">壓力測試</button>
-        <button type="button" data-cat="租買對決" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">租買對決</button>
-        <button type="button" data-cat="看房避雷" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">看房避雷</button>
-      </div>
-      <span id="article-count-label" class="text-xs text-slate-500 font-medium">顯示 8 篇專欄規劃（1 篇已發布）</span>
+      <div id="category-tabs" class="flex flex-wrap gap-2"></div>
+      <span id="article-count-label" class="text-xs text-slate-500 font-medium"></span>
     </div>
 
     <!-- Articles Grid -->
@@ -301,57 +260,60 @@
         m.classList.remove('flex');
       }
 
-      function renderArticles() {
-        const list = (window.HUB_CONFIG && window.HUB_CONFIG.articles) || [];
-        const filtered = activeCategory === '全部'
-          ? list
-          : list.filter((a) => a.category === activeCategory);
+      function renderCategoryTabs(publishedList) {
+        const cats = ['全部', ...Array.from(new Set(publishedList.map((a) => a.category)))];
+        const tabsEl = document.getElementById('category-tabs');
+        tabsEl.innerHTML = cats.map((cat) => {
+          const active = cat === activeCategory;
+          const label = cat === '全部' ? `全部（${publishedList.length}）` : cat;
+          return `<button type="button" data-cat="${cat}" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-slate-900 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'}">${label}</button>`;
+        }).join('');
+      }
 
-        const publishedCount = filtered.filter((a) => a.status === 'published').length;
+      function renderArticles() {
+        const allList = (window.HUB_CONFIG && window.HUB_CONFIG.articles) || [];
+        // Strictly render ONLY published articles
+        const publishedList = allList.filter((a) => a.status === 'published');
+        renderCategoryTabs(publishedList);
+
+        const filtered = activeCategory === '全部'
+          ? publishedList
+          : publishedList.filter((a) => a.category === activeCategory);
+
         document.getElementById('article-count-label').textContent =
-          `顯示 ${filtered.length} 篇專欄（${publishedCount} 篇已發布）`;
+          `共 ${filtered.length} 篇已發布文章`;
 
         const grid = document.getElementById('articles-grid');
-        grid.innerHTML = filtered.map((a) => {
-          const isPub = a.status === 'published';
-          const statusBadge = isPub
-            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">已發布</span>'
-            : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-bold">排程撰寫中</span>';
-          const btnHtml = isPub
-            ? `<button type="button" data-article-id="${a.id}" class="read-article-btn inline-flex items-center gap-1 text-xs font-bold text-slate-900 hover:text-amber-600 transition">閱讀全文 →</button>`
-            : `<span class="text-xs font-medium text-slate-400">依每週一、四排程上線</span>`;
+        grid.className = filtered.length === 1
+          ? 'grid grid-cols-1 gap-4'
+          : 'grid grid-cols-1 md:grid-cols-2 gap-4';
 
-          return `
-            <article class="bg-white rounded-2xl border ${isPub ? 'border-slate-300 shadow-sm' : 'border-slate-200 opacity-90'} p-5 flex flex-col justify-between gap-4 transition hover:border-slate-400">
+        grid.innerHTML = filtered.map((a) => `
+            <article class="bg-white rounded-2xl border border-slate-300 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-4 transition hover:border-slate-500">
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
                     <span class="text-xs font-black text-slate-400">#${a.num}</span>
                     <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-bold">${a.category}</span>
                   </div>
-                  ${statusBadge}
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">最新發布</span>
                 </div>
-                <h2 class="text-base font-extrabold text-slate-900 leading-snug">${a.title}</h2>
-                <p class="text-xs text-slate-600 leading-relaxed">${a.summary}</p>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${a.title}</h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${a.summary}</p>
               </div>
               <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                <span class="text-[11px] text-slate-400">${a.date}・閱讀 ${a.readTime}</span>
-                ${btnHtml}
+                <span class="text-xs text-slate-400">${a.date}・閱讀 ${a.readTime}</span>
+                <button type="button" data-article-id="${a.id}" class="read-article-btn inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">閱讀全文 →</button>
               </div>
-            </article>`;
-        }).join('');
+            </article>`).join('');
       }
 
       document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.cat-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeCategory = btn.dataset.cat;
-            document.querySelectorAll('.cat-btn').forEach((b) => {
-              const active = b.dataset.cat === activeCategory;
-              b.className = `cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-slate-900 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'}`;
-            });
-            renderArticles();
-          });
+        document.getElementById('category-tabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('.cat-btn');
+          if (!btn) return;
+          activeCategory = btn.dataset.cat;
+          renderArticles();
         });
 
         document.getElementById('articles-grid').addEventListener('click', (e) => {

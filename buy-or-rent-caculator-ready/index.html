@@ -749,24 +749,20 @@
             <h2 class="text-base font-bold text-slate-900">新青安 3.0 深度攻略專欄</h2>
           </div>
           <button id="btn-open-articles-hub" type="button" class="inline-flex items-center gap-1 text-xs font-bold text-slate-900 hover:text-amber-600 transition self-start sm:self-auto">
-            <span>查看全部 8 篇攻略</span>
+            <span>前往專欄總覽</span>
             <span>→</span>
           </button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button id="btn-open-article-1" type="button" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-400 bg-slate-50/70 hover:bg-white transition space-y-1.5">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">精選必讀</span>
-              <span class="text-[11px] text-slate-400">政策資格</span>
+        <div class="grid grid-cols-1 gap-3">
+          <button id="btn-open-article-1" type="button" class="text-left p-4 rounded-xl border border-slate-200 hover:border-slate-400 bg-slate-50/70 hover:bg-white transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">最新文章</span>
+                <span class="text-[11px] text-slate-400">政策資格・閱讀 5 分鐘</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">2026 青安 3.0 資格與「3+3 階梯利率」完整懶人包：送件前必避開的 5 大退件雷區</div>
             </div>
-            <div class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">2026 青安 3.0 資格與「3+3 階梯利率」完整懶人包：5 大退件雷區</div>
-          </button>
-          <button id="btn-open-articles-more" type="button" class="text-left p-3.5 rounded-xl border border-dashed border-slate-300 hover:border-slate-400 bg-slate-50/40 hover:bg-white transition space-y-1.5">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">專欄總覽</span>
-              <span class="text-[11px] text-slate-400">每週持續更新</span>
-            </div>
-            <div class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">寬限期壓力測試、租買 40 年實測與看房 42 項避雷指南</div>
+            <span class="text-xs font-bold text-slate-900 shrink-0">閱讀全文 →</span>
           </button>
         </div>
       </section>
@@ -2140,7 +2136,6 @@
         };
 
         $('btn-open-articles-hub').addEventListener('click', openArticlesHub);
-        $('btn-open-articles-more').addEventListener('click', openArticlesHub);
         $('btn-open-article-1').addEventListener('click', () => {
           const cfg = window.MONETIZATION_CONFIG || {};
           const safeUrl = getSafeHttpsUrl(cfg.featuredArticle1Url) || getSafeHttpsUrl(cfg.articlesHubUrl);
