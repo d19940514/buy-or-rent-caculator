@@ -17,7 +17,7 @@
   <!-- =========================================================
        專欄設定區：
        1. cmsCsvUrl：已串接 Google Sheets「2026 新青安專欄後台 CMS」CSV 網址
-          之後只要在試算表新增 status = published 的列，網站就會自動上架！
+          之後只要在試算表新增 status = published 的列，網站就會自動以整頁文章呈現！
        2. articles：8 篇核心靜態 SEO 文章（供搜尋引擎直接收錄）
        ========================================================= -->
   <script>
@@ -195,10 +195,10 @@
   <!-- Sticky Header -->
   <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2 min-w-0">
+      <button type="button" id="brand-back-to-list" class="flex items-center gap-2 min-w-0 text-left hover:opacity-90 transition">
         <span class="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
         <span class="text-sm font-extrabold tracking-tight truncate">2026 新青安 3.0 深度攻略專欄</span>
-      </div>
+      </button>
       <button type="button" class="cta-open-sim inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shrink-0">
         <span>返回租買模擬器</span>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
@@ -206,96 +206,127 @@
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold mb-3">
-        <span>官方數據查核</span>
-        <span>•</span>
-        <span>台灣首購實戰解析</span>
-        <span>•</span>
-        <span>每週持續更新</span>
-      </div>
-      <h1 class="text-2xl sm:text-3xl font-black tracking-tight">
-        2026 新青安 3.0 與買房租房深度攻略專欄
-      </h1>
-      <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-        從財政部青安 3.0 資格與 3+3 階梯利率、寬限期月付壓力測試，到買房與租房投 ETF 的長期實證對決，幫你在簽約前把所有數字與地雷一次算清楚。
-      </p>
-    </div>
-  </section>
-
-  <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-
-    <!-- Category Filter Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div id="category-tabs" class="flex flex-wrap gap-2"></div>
-      <span id="article-count-label" class="text-xs text-slate-500 font-medium"></span>
-    </div>
-
-    <!-- Articles Grid -->
-    <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-    <!-- Bottom Simulator CTA -->
-    <div class="rounded-2xl bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-8">
-      <div class="space-y-1">
-        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider">免費互動工具・免註冊</div>
-        <h2 class="text-lg font-extrabold">直接把你的薪水、房價與租金丟進去試算</h2>
-        <p class="text-xs sm:text-sm text-slate-300">
-          30 秒同步檢核青安 3.0 資格、測出寬限期後的月付壓力，並比較全期買房與租房投 ETF 的淨資產差異。
+  <!-- ==================== VIEW 1: 專欄文章列表頁 ==================== -->
+  <div id="hub-list-view">
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white border-b border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold mb-3">
+          <span>官方數據查核</span>
+          <span>•</span>
+          <span>台灣首購實戰解析</span>
+          <span>•</span>
+          <span>每週持續更新</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight">
+          2026 新青安 3.0 與買房租房深度攻略專欄
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+          從財政部青安 3.0 資格與 3+3 階梯利率、寬限期月付壓力測試，到買房與租房投 ETF 的長期實證對決，幫你在簽約前把所有數字與地雷一次算清楚。
         </p>
       </div>
-      <button type="button" class="cta-open-sim px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shrink-0 self-start sm:self-center">
-        開啟租買模擬器 →
-      </button>
-    </div>
+    </section>
 
-    <!-- Footer -->
-    <footer class="text-xs text-slate-500 leading-relaxed pt-4 pb-8 border-t border-slate-200">
-      資料查核來源：<a href="https://www.nta.gov.tw/singlehtml/108" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">財政部國庫署青安 3.0 貸款原則</a>、<a href="https://www.nta.gov.tw/singlehtml/109" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">財政部國庫署問答集</a>、<a href="https://pip.moi.gov.tw/Publicize/Info/E1060" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">內政部不動產資訊平台住宅價格指數</a>。本專欄內容僅供財務與購屋規劃參考，實際核貸條件依各承辦銀行公告為準。
-    </footer>
-  </main>
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
 
-  <!-- CMS Article Reader Modal (Safe textContent Rendering) -->
-  <div id="cms-reader-modal" class="fixed inset-0 bg-slate-950/70 hidden items-center justify-center p-3 sm:p-6 z-50" role="dialog" aria-modal="true" aria-labelledby="cms-reader-title">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-5 sm:px-7 py-4 bg-slate-900 text-white flex items-start justify-between gap-4 shrink-0">
-        <div class="space-y-1.5 min-w-0">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span id="cms-reader-category" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold"></span>
-            <span id="cms-reader-meta" class="text-slate-300"></span>
+      <!-- Category Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="category-tabs" class="flex flex-wrap gap-2"></div>
+        <span id="article-count-label" class="text-xs text-slate-500 font-medium"></span>
+      </div>
+
+      <!-- Articles Grid -->
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Bottom Simulator CTA -->
+      <div class="rounded-2xl bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-8">
+        <div class="space-y-1">
+          <div class="text-xs font-bold text-amber-300 uppercase tracking-wider">免費互動工具・免註冊</div>
+          <h2 class="text-lg font-extrabold">直接把你的薪水、房價與租金丟進去試算</h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            30 秒同步檢核青安 3.0 資格、測出寬限期後的月付壓力，並比較全期買房與租房投 ETF 的淨資產差異。
+          </p>
+        </div>
+        <button type="button" class="cta-open-sim px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shrink-0 self-start sm:self-center">
+          開啟租買模擬器 →
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <footer class="text-xs text-slate-500 leading-relaxed pt-4 pb-8 border-t border-slate-200">
+        資料查核來源：<a href="https://www.nta.gov.tw/singlehtml/108" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">財政部國庫署青安 3.0 貸款原則</a>、<a href="https://www.nta.gov.tw/singlehtml/109" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">財政部國庫署問答集</a>、<a href="https://pip.moi.gov.tw/Publicize/Info/E1060" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">內政部不動產資訊平台住宅價格指數</a>。本專欄內容僅供財務與購屋規劃參考，實際核貸條件依各承辦銀行公告為準。
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 2: 整頁文章閱讀模式（CMS 文章） ==================== -->
+  <div id="cms-article-view" class="hidden">
+    <!-- Full-page Editorial Hero -->
+    <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white border-b border-slate-800">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" class="back-to-list-btn inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 hover:text-amber-300 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>返回專欄列表</span>
+          </button>
+          <button id="cms-page-copy" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">
+            複製文章連結
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
+          <span id="cms-page-category" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold"></span>
+          <span id="cms-page-meta" class="text-slate-300"></span>
+        </div>
+
+        <h1 id="cms-page-title" class="text-2xl sm:text-3xl font-black tracking-tight leading-snug"></h1>
+        <p id="cms-page-summary" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+      </div>
+    </section>
+
+    <!-- Full-page Article Body -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+      <!-- Loading Indicator (for direct #cms-N visits while CSV loads) -->
+      <div id="cms-page-loading" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+        正在載入專欄全文，請稍候…
+      </div>
+
+      <!-- Article Paper -->
+      <article id="cms-page-paper" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-5">
+        <div id="cms-page-content" class="space-y-5 text-[15px] sm:text-base text-slate-700 leading-8"></div>
+
+        <!-- Verified Official Source Box -->
+        <div id="cms-page-source-wrap" class="hidden mt-8 pt-6 border-t border-slate-200">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-600 space-y-1">
+            <div class="font-bold text-slate-800">官方查核來源</div>
+            <a id="cms-page-source-link" href="#" target="_blank" rel="noopener noreferrer" class="text-slate-700 underline hover:text-slate-950 break-all inline-block"></a>
           </div>
-          <h3 id="cms-reader-title" class="text-lg sm:text-xl font-black leading-snug"></h3>
         </div>
-        <button id="cms-reader-close" type="button" aria-label="關閉文章" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </article>
+
+      <!-- Simulator CTA inside Article Page -->
+      <div class="rounded-2xl bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-bold text-amber-300 uppercase tracking-wider">搭配免費模擬器實測</div>
+          <h2 class="text-lg font-extrabold">把文章裡的條件套進你的真實薪水與房價算一次</h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            免註冊，立即檢核青安 3.0 資格、測出寬限期後月付壓力，並比較買房與租房投 ETF 的長期淨資產差距。
+          </p>
+        </div>
+        <button type="button" class="cta-open-sim px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shrink-0 self-start sm:self-center">
+          開啟租買模擬器 →
         </button>
       </div>
 
-      <div class="px-5 sm:px-7 py-6 overflow-y-auto space-y-5 flex-1">
-        <div id="cms-reader-summary-box" class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 leading-relaxed"></div>
-        <div id="cms-reader-content" class="space-y-4 text-sm sm:text-[15px] text-slate-800 leading-7 sm:leading-8"></div>
-        <div id="cms-reader-source-wrap" class="hidden pt-4 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
-          <span>官方參考來源：</span>
-          <a id="cms-reader-source-link" href="#" target="_blank" rel="noopener noreferrer" class="text-slate-700 underline hover:text-slate-950 break-all"></a>
-        </div>
-      </div>
-
-      <div class="px-5 sm:px-7 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <button id="cms-reader-copy" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
-          複製文章連結
+      <!-- Bottom Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 pb-8 border-t border-slate-200">
+        <button type="button" class="back-to-list-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition">
+          ← 返回全部專欄文章
         </button>
-        <div class="flex items-center gap-2">
-          <button type="button" class="cta-open-sim px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
-            前往模擬器試算 →
-          </button>
-          <button id="cms-reader-done" type="button" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-            關閉
-          </button>
-        </div>
+        <span class="text-xs text-slate-400">本專欄內容僅供財務與購屋規劃參考，實際核貸條件依各承辦銀行公告為準。</span>
       </div>
-    </div>
+    </main>
   </div>
 
   <!-- In-page Info Modal -->
@@ -318,9 +349,11 @@
     (function () {
       'use strict';
 
+      const DEFAULT_DOC_TITLE = '2026 新青安 3.0 與買房租房深度攻略專欄｜台灣首購決策指南';
       let activeCategory = '全部';
       let cmsArticles = [];
-      let activeReaderId = null;
+      let cmsLoaded = false;
+      let activeArticleId = null;
 
       function getSafeHttpsUrl(rawUrl) {
         if (typeof rawUrl !== 'string') return null;
@@ -430,8 +463,13 @@
           });
         }
 
-        // Show newest CMS rows first at the top of the list
         return parsed.reverse();
+      }
+
+      function isSectionHeading(paragraph) {
+        if (!paragraph || paragraph.includes('\n')) return false;
+        const trimmed = paragraph.trim();
+        return /^[一二三四五六七八九十]+、/.test(trimmed) && trimmed.length <= 45;
       }
 
       function getAllPublishedArticles() {
@@ -454,25 +492,47 @@
         m.classList.remove('flex');
       }
 
-      function openCmsReader(article) {
+      function showListView(updateUrl) {
+        activeArticleId = null;
+        document.getElementById('cms-article-view').classList.add('hidden');
+        document.getElementById('hub-list-view').classList.remove('hidden');
+        document.title = DEFAULT_DOC_TITLE;
+
+        if (updateUrl && window.location.hash && window.location.hash.startsWith('#cms-')) {
+          if (window.history && window.history.pushState) {
+            window.history.pushState({ view: 'list' }, '', window.location.pathname + window.location.search);
+          } else {
+            window.location.hash = '';
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function showFullArticlePage(article, pushHistory) {
         if (!article) return;
-        activeReaderId = article.id;
+        activeArticleId = article.id;
 
-        document.getElementById('cms-reader-category').textContent = article.category || '專欄快訊';
-        document.getElementById('cms-reader-meta').textContent =
+        document.getElementById('hub-list-view').classList.add('hidden');
+        document.getElementById('cms-article-view').classList.remove('hidden');
+        document.getElementById('cms-page-loading').classList.add('hidden');
+        document.getElementById('cms-page-paper').classList.remove('hidden');
+
+        document.title = `${article.title}｜2026 新青安 3.0 深度攻略專欄`;
+        document.getElementById('cms-page-category').textContent = article.category || '專欄快訊';
+        document.getElementById('cms-page-meta').textContent =
           [article.date, article.readTime ? '閱讀 ' + article.readTime : ''].filter(Boolean).join('・');
-        document.getElementById('cms-reader-title').textContent = article.title;
+        document.getElementById('cms-page-title').textContent = article.title;
 
-        const summaryBox = document.getElementById('cms-reader-summary-box');
+        const summaryEl = document.getElementById('cms-page-summary');
         if (article.summary) {
-          summaryBox.textContent = article.summary;
-          summaryBox.classList.remove('hidden');
+          summaryEl.textContent = article.summary;
+          summaryEl.classList.remove('hidden');
         } else {
-          summaryBox.textContent = '';
-          summaryBox.classList.add('hidden');
+          summaryEl.textContent = '';
+          summaryEl.classList.add('hidden');
         }
 
-        const contentEl = document.getElementById('cms-reader-content');
+        const contentEl = document.getElementById('cms-page-content');
         contentEl.textContent = '';
         const paragraphs = (article.content || '')
           .split(/\r?\n\s*\r?\n/)
@@ -484,16 +544,24 @@
           p.textContent = article.summary || '本文內容更新中。';
           contentEl.appendChild(p);
         } else {
-          paragraphs.forEach((para) => {
-            const p = document.createElement('p');
-            p.className = 'whitespace-pre-line';
-            p.textContent = para;
-            contentEl.appendChild(p);
+          paragraphs.forEach((para, idx) => {
+            if (isSectionHeading(para)) {
+              const h2 = document.createElement('h2');
+              h2.className = 'text-lg sm:text-xl font-extrabold text-slate-900 leading-snug ' +
+                (idx > 0 ? 'pt-5 border-t border-slate-100' : '');
+              h2.textContent = para;
+              contentEl.appendChild(h2);
+            } else {
+              const p = document.createElement('p');
+              p.className = 'whitespace-pre-line';
+              p.textContent = para;
+              contentEl.appendChild(p);
+            }
           });
         }
 
-        const sourceWrap = document.getElementById('cms-reader-source-wrap');
-        const sourceLink = document.getElementById('cms-reader-source-link');
+        const sourceWrap = document.getElementById('cms-page-source-wrap');
+        const sourceLink = document.getElementById('cms-page-source-link');
         const safeSource = getSafeHttpsUrl(article.sourceUrl);
         if (safeSource) {
           sourceLink.href = safeSource;
@@ -505,30 +573,21 @@
           sourceWrap.classList.add('hidden');
         }
 
-        const copyBtn = document.getElementById('cms-reader-copy');
+        const copyBtn = document.getElementById('cms-page-copy');
         copyBtn.textContent = '複製文章連結';
 
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', '#' + article.id);
-        }
-
-        const modal = document.getElementById('cms-reader-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.classList.add('overflow-hidden');
-      }
-
-      function closeCmsReader() {
-        activeReaderId = null;
-        const modal = document.getElementById('cms-reader-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.classList.remove('overflow-hidden');
-        if (window.location.hash && window.location.hash.startsWith('#cms-')) {
-          if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        if (pushHistory) {
+          const nextHash = '#' + article.id;
+          if (window.location.hash !== nextHash) {
+            if (window.history && window.history.pushState) {
+              window.history.pushState({ view: 'article', id: article.id }, '', nextHash);
+            } else {
+              window.location.hash = nextHash;
+            }
           }
         }
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
       function renderCategoryTabs(publishedList) {
@@ -640,28 +699,45 @@
         });
       }
 
-      function openHashArticleIfMatched() {
+      function syncRouteFromHash() {
         const hash = (window.location.hash || '').replace(/^#/, '');
-        if (!hash.startsWith('cms-')) return;
+        if (!hash.startsWith('cms-')) {
+          showListView(false);
+          return;
+        }
+
         const found = cmsArticles.find((a) => a.id === hash);
-        if (found) openCmsReader(found);
+        if (found) {
+          showFullArticlePage(found, false);
+        } else if (!cmsLoaded) {
+          document.getElementById('hub-list-view').classList.add('hidden');
+          document.getElementById('cms-article-view').classList.remove('hidden');
+          document.getElementById('cms-page-paper').classList.add('hidden');
+          document.getElementById('cms-page-loading').classList.remove('hidden');
+        } else {
+          showListView(false);
+        }
       }
 
       async function loadCmsArticles() {
         const safeCsvUrl = getSafeHttpsUrl((window.HUB_CONFIG || {}).cmsCsvUrl);
-        if (!safeCsvUrl) return;
+        if (!safeCsvUrl) {
+          cmsLoaded = true;
+          syncRouteFromHash();
+          return;
+        }
         try {
           const res = await fetch(safeCsvUrl, { cache: 'no-store' });
-          if (!res.ok) return;
-          const csvText = await res.text();
-          const loaded = parseCmsArticles(csvText);
-          if (loaded.length > 0) {
-            cmsArticles = loaded;
-            renderArticles();
-            openHashArticleIfMatched();
+          if (res.ok) {
+            const csvText = await res.text();
+            cmsArticles = parseCmsArticles(csvText);
           }
         } catch (err) {
           // Fail silently and keep static SEO articles intact
+        } finally {
+          cmsLoaded = true;
+          renderArticles();
+          syncRouteFromHash();
         }
       }
 
@@ -680,13 +756,13 @@
           if (!item) return;
 
           if (item.isCms) {
-            openCmsReader(item);
+            showFullArticlePage(item, true);
             return;
           }
 
           const safeUrl = getSafeHttpsUrl(item.url);
           if (safeUrl) {
-            window.open(safeUrl, '_blank', 'noopener,noreferrer');
+            window.location.href = safeUrl;
           } else {
             openInfoModal(
               '設定文章公開網址',
@@ -695,11 +771,19 @@
           }
         });
 
+        document.getElementById('brand-back-to-list').addEventListener('click', () => {
+          if (activeArticleId) showListView(true);
+        });
+
+        document.querySelectorAll('.back-to-list-btn').forEach((btn) => {
+          btn.addEventListener('click', () => showListView(true));
+        });
+
         document.querySelectorAll('.cta-open-sim').forEach((btn) => {
           btn.addEventListener('click', () => {
             const safeUrl = getSafeHttpsUrl((window.HUB_CONFIG || {}).simulatorUrl);
             if (safeUrl) {
-              window.open(safeUrl, '_blank', 'noopener,noreferrer');
+              window.location.href = safeUrl;
             } else {
               openInfoModal(
                 '設定模擬器首頁網址',
@@ -709,16 +793,10 @@
           });
         });
 
-        document.getElementById('cms-reader-close').addEventListener('click', closeCmsReader);
-        document.getElementById('cms-reader-done').addEventListener('click', closeCmsReader);
-        document.getElementById('cms-reader-modal').addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) closeCmsReader();
-        });
-
-        document.getElementById('cms-reader-copy').addEventListener('click', async () => {
-          if (!activeReaderId) return;
-          const shareUrl = window.location.origin + window.location.pathname + '#' + activeReaderId;
-          const btn = document.getElementById('cms-reader-copy');
+        document.getElementById('cms-page-copy').addEventListener('click', async () => {
+          if (!activeArticleId) return;
+          const shareUrl = window.location.origin + window.location.pathname + '#' + activeArticleId;
+          const btn = document.getElementById('cms-page-copy');
           try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
               await navigator.clipboard.writeText(shareUrl);
@@ -737,14 +815,11 @@
           if (e.target === e.currentTarget) closeInfoModal();
         });
 
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeCmsReader();
-            closeInfoModal();
-          }
-        });
+        window.addEventListener('popstate', syncRouteFromHash);
+        window.addEventListener('hashchange', syncRouteFromHash);
 
         renderArticles();
+        syncRouteFromHash();
         loadCmsArticles();
       });
     })();
