@@ -1,0 +1,33 @@
+name: Sync Google Sheets CMS to Static HTML
+
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync Google Sheets CSV to static HTML & sitemap
+        run: python3 scripts/sync_cms.py
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles/ sitemap.xml llms.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-sync CMS articles & sitemap"
+            git push
+          else
+            echo "No changes detected."
+          fi
