@@ -53,7 +53,7 @@
           "name": "2026 青安 3.0 利率怎麼算？「3+3 階梯退場」是什麼？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "自 2026 年 8 月 1 日起申辦的青安 3.0 僅適用一段式機動利率（基準利率 1.72% 加碼 0.555%，原利率 2.275%）。前 3 年享政府 1.5 碼與公股銀行 0.5 碼共 2 碼補貼，參考利率為 1.775%；滿 3 年後每年減少半碼補貼，第 4 年 1.900%、第 5 年 2.025%、第 6 年 2.150%，第 7 年起回復原貸款利率 2.275%（實際利率隨中華郵政 2 年期定儲機動利率變動）。"
+            "text": "自 2026 年 8 月 1 日起申辦的青安 3.0 僅適用一段式機動利率（基準利率 1.845% 加碼 0.555%，原利率 2.400%）。前 3 年享政府 1.5 碼與公股銀行 0.5 碼共 2 碼補貼，參考利率為 1.900%；滿 3 年後每年減少半碼補貼，第 4 年 2.025%、第 5 年 2.150%、第 6 年 2.275%，第 7 年起回復原貸款利率 2.400%（實際利率隨中華郵政 2 年期定儲機動利率變動）。"
           }
         },
         {
@@ -716,7 +716,7 @@
               <span class="text-slate-400 group-open:rotate-180 transition-transform shrink-0">▾</span>
             </summary>
             <div class="px-4 pb-3.5 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
-              自 2026 年 8 月 1 日起申辦的青安 3.0 僅適用一段式機動利率（基準利率 1.72% 加碼 0.555%，原利率 2.275%）。前 3 年享政府 1.5 碼與公股銀行 0.5 碼共 2 碼補貼，參考利率為 1.775%；滿 3 年後每年減少半碼補貼，第 4 年 1.900%、第 5 年 2.025%、第 6 年 2.150%，第 7 年起回復原貸款利率 2.275%（實際利率隨中華郵政 2 年期定儲機動利率變動）。
+              自 2026 年 8 月 1 日起申辦的青安 3.0 僅適用一段式機動利率（基準利率 1.845% 加碼 0.555%，原利率 2.400%）。前 3 年享政府 1.5 碼與公股銀行 0.5 碼共 2 碼補貼，參考利率為 1.900%；滿 3 年後每年減少半碼補貼，第 4 年 2.025%、第 5 年 2.150%、第 6 年 2.275%，第 7 年起回復原貸款利率 2.400%（實際利率隨中華郵政 2 年期定儲機動利率變動）。
             </div>
           </details>
           <details class="group rounded-xl border border-slate-200 bg-slate-50/70 open:bg-white transition">
@@ -856,7 +856,7 @@
 
       <!-- Disclaimer Footer -->
       <footer class="text-xs text-slate-500 leading-relaxed pb-8">
-        免責聲明：本工具依據財政部國庫署 2026 年 8 月實施之 <a href="https://www.nta.gov.tw/singlehtml/108" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">公股銀行辦理青安 3.0 貸款原則</a> 與 <a href="https://www.nta.gov.tw/singlehtml/109" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">官方問答集</a>（一段式機動參考利率前 3 年 1.775%、第 4–6 年逐年減半碼、第 7 年起 2.275%）進行財務模型模擬；淨資產差異採等額現金流機會成本法，壓力測試以目前月收保守估算（未計入未來加薪），亦未計入央行未來升降息、房屋折舊或個人稅務變動。所有試算結果僅供參考，實際核貸額度、成數與利率依各承作銀行公告與徵信結果為準。
+        免責聲明：本工具資料最後查核：2026 年 12 月 30 日（已反映 12/23 郵儲利率升息半碼）。本工具依據財政部國庫署 2026 年 8 月實施之 <a href="https://www.nta.gov.tw/singlehtml/108" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">公股銀行辦理青安 3.0 貸款原則</a> 與 <a href="https://www.nta.gov.tw/singlehtml/109" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">官方問答集</a>（一段式機動參考利率前 3 年 1.900%、第 4–6 年逐年減半碼、第 7 年起 2.400%）進行財務模型模擬；淨資產差異採等額現金流機會成本法，壓力測試以目前月收保守估算（未計入未來加薪），亦未計入央行未來升降息、房屋折舊或個人稅務變動。所有試算結果僅供參考，實際核貸額度、成數與利率依各承作銀行公告與徵信結果為準。
       </footer>
     </section>
   </main>
@@ -935,11 +935,11 @@
       const fmtWan = (n) => (n / 10000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' 萬';
 
       function getQinganRate(year1Based) {
-        if (year1Based <= 3) return 0.01775;
-        if (year1Based === 4) return 0.01900;
-        if (year1Based === 5) return 0.02025;
-        if (year1Based === 6) return 0.02150;
-        return 0.02275;
+        if (year1Based <= 3) return 0.01900;
+        if (year1Based === 4) return 0.02025;
+        if (year1Based === 5) return 0.02150;
+        if (year1Based === 6) return 0.02275;
+        return 0.02400;
       }
 
       function safeNum(id, fallback, minVal, maxVal) {
@@ -1468,7 +1468,7 @@
           bIcon.innerHTML = '<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
           bTitle.textContent = '符合 2026 青安 3.0 資格（套用 3+3 階梯利率）';
           bDesc.textContent = normalLoan > 0
-            ? `青安 ${fmtWan(qinganLoan)}（1.775%→2.275%）＋一般房貸 ${fmtWan(normalLoan)}（${(st.normalRate * 100).toFixed(2)}%）。`
+            ? `青安 ${fmtWan(qinganLoan)}（1.900%→2.400%）＋一般房貸 ${fmtWan(normalLoan)}（${(st.normalRate * 100).toFixed(2)}%）。`
             : `全額貸款 ${fmtWan(qinganLoan)} 享青安 3.0 階梯優惠。`;
         } else {
           banner.className = 'rounded-xl p-3 border bg-rose-50 border-rose-200 text-rose-950 flex items-start gap-2.5';
