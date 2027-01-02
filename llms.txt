@@ -2,7 +2,7 @@
 
 > 網站首頁：https://buy-or-rent-caculator.d19940514.workers.dev/
 > 專欄總覽：https://buy-or-rent-caculator.d19940514.workers.dev/articles/
-> 最後同步日期：2027-01-01
+> 最後同步日期：2027-01-02
 
 ## 專欄文章清單
 - [2027 首購交屋必看：房屋稅 2.0 單一自住 1% 怎麼拿？沒在 3/22 前設籍稅金恐翻倍](https://buy-or-rent-caculator.d19940514.workers.dev/articles/cms_09.html)：整理 2027 年首購族必記的房屋稅 2.0 自住設籍要件、全國單一自住 1% 與非自住 2%–4.8% 差距，並教你避開 3/22 與 9/22 申報期限，精準估算買房持有成本。
